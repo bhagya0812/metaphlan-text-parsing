@@ -3,15 +3,16 @@ set -e
 file=""
 level=""
 while getopts "f:l:" opt;do
-    case {opt} in
-    f)file="$OPTARG";;
-    l)level="$OPTARG";;
-    *)echo "Usage $0 -f<file_pattern> -l<level_number>";exit 1;;
-if [-z "$file"] | [-z "$level"]; then
+    case ${opt} in
+        f)file="$OPTARG";;
+        l)level="$OPTARG";;
+        *)echo "Usage $0 -f<file_pattern> -l<level_number>";exit 1;;
+    esac
+if [ -z "$file" ] || [ -z "$level" ]; then
     echo "Error: both -f and -l are required"
     exit 1
 fi
-if [[! "$lfile"== *.tsv]]; then
+if [[ ! "$file" == *.tsv]]; then
     echo "Error: file needs to be tsv format"
     exit 1
 fi
@@ -65,5 +66,5 @@ base="${file%-modified.tsv}"
         }' "${base}-modified-split.tsv" > "${base}-level${level}-abundance.tsv"
 
     rm -f "${base}-modified-split.tsv"
-    echo ""Completed! Output saved to: ${base}-level${level}-abundance.tsv"
+    echo "Completed! Output saved to: ${base}-level${level}-abundance.tsv"
 done
