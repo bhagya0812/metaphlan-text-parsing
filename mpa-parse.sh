@@ -2,12 +2,13 @@
 set -e
 file=""
 level=""
-while getopts "f:l:" opt;do
+while getopts "f:l:" opt; do
     case ${opt} in
         f)file="$OPTARG";;
         l)level="$OPTARG";;
         *)echo "Usage $0 -f<file_pattern> -l<level_number>";exit 1;;
     esac
+done    
 if [ -z "$file" ] || [ -z "$level" ]; then
     echo "Error: both -f and -l are required"
     exit 1
